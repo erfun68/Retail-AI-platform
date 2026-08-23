@@ -1,0 +1,17 @@
+{
+  "name": "retail-ai-chatgpt-app",
+  "version": "3.0.2",
+  "private": true,
+  "type": "module",
+  "description": "ChatGPT App and MCP server for verified multilingual retail discovery and recommendations.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/http.mjs",
+    "start:stdio": "node src/stdio.mjs",
+    "test": "node --test",
+    "smoke": "node scripts/smoke.mjs",
+    "audit:quality": "node scripts/quality-audit.mjs"
+  }
+}

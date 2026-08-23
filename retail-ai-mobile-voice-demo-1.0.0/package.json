@@ -1,0 +1,14 @@
+{
+  "name": "retail-ai-mobile-voice-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/src/server.mjs",
+    "test": "node --test server/tests/*.test.mjs",
+    "eval:relevance": "node server/evals/multilingual-relevance.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#e50046">
+  <meta name="description" content="Concept demo: assistente AI integrato in una esperienza retail ispirata a Tigotà.">
+  <title>Tigotà + Retail AI — Concept demo</title><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="concept-ribbon">CONCEPT DEMO · INTERFACCIA NON UFFICIALE</div>
+  <div class="app-shell tigota-reference-shell">
+    <div class="benefit-strip" aria-hidden="true"><span>Ordine minimo 25€</span><span>Spedizione ridotta a partire da 70€</span><span>Scopri le promozioni</span></div>
+    <header class="reference-header">
+      <button class="shell-control reference-logo" type="button" aria-label="Tigotà home dimostrativa">T<span>i</span>GOTÀ</button>
+      <div class="reference-search"><span>Cerca tra 20.000 prodotti</span><i class="search-glyph"></i></div>
+      <div class="reference-actions" aria-label="Controlli dimostrativi">
+        <button class="shell-control reference-action" type="button"><b>▤</b><small>Assistenza</small></button>
+        <button class="shell-control reference-action" type="button"><b>♡</b><small>Wishlist</small></button>
+        <button class="shell-control reference-action" type="button"><b>♙</b><small>Account</small></button>
+        <button class="shell-control reference-action" type="button"><b>♧</b><small>Carrello</small></button>
+      </div>
+    </header>
+    <div class="reference-mobile-search"><span>Cerca tra 20.000 prodotti</span><i class="search-glyph"></i></div>
+    <nav class="reference-nav" aria-label="Categorie dimostrative">
+      <button class="shell-control all-products" type="button"><i>☰</i><b>TUTTI I<br>PRODOTTI</b></button>
+      <button class="shell-control" type="button">FideliTì Club</button><button class="shell-control" type="button">Trova negozi</button><button class="shell-control" type="button"><b>Volantino</b></button><button class="shell-control online" type="button">Offerte Online</button>
+      <div class="reference-delivery"><span>♨</span><p><b>Consegna a domicilio</b><small>Riceverai la spesa a casa</small></p><button class="shell-control" type="button">Cambia</button></div>
+    </nav>
+    <main class="reference-main" id="home">
+      <section class="reference-promo" aria-label="Promozione profumi dimostrativa">
+        <div class="promo-blob one"></div><div class="promo-blob two"></div><div class="promo-blob three"></div>
+        <div class="promo-copy"><em>Profumi</em><b>PROMOZIONE VALIDA ONLINE E IN PUNTO VENDITA</b><span>FINO AL 31 AGOSTO</span></div>
+        <div class="promo-products" aria-hidden="true">
+          <div class="promo-product pink"><i></i><strong>12.90<small>€/pz</small></strong></div>
+          <div class="promo-product orange"><i>adidas</i><strong>27.90<small>€/pz</small></strong></div>
+          <div class="promo-product gold"><i></i><strong>19.90<small>€/pz</small></strong></div>
+        </div>
+        <div class="offer-tabs"><button class="shell-control" type="button">● <span>Offerte make up</span></button><button class="shell-control active" type="button">● <b>Offerte profumi</b></button><button class="shell-control" type="button">● <span>Offerte per la persona</span></button><button class="shell-control" type="button">● <span>Offerte per la casa</span></button><button class="shell-control" type="button">● <span>Volantino di agosto</span></button></div>
+      </section>
+      <section class="mobile-benefits"><div><b>Consegna in tutta Italia</b><span>Direttamente a casa</span></div><div><b>20.000+ prodotti</b><span>Per ogni esigenza</span></div></section>
+    </main>
+    <nav class="bottom-nav" aria-label="Navigazione dimostrativa"><button class="shell-control nav-item active" type="button"><span>⌂</span><small>Home</small></button><button class="shell-control nav-item" type="button"><span>▦</span><small>Prodotti</small></button><button id="navAssistant" class="nav-item ai-nav" type="button"><span>✦</span><small>Assistente</small></button><button class="shell-control nav-item" type="button"><span>♡</span><small>Preferiti</small></button><button class="shell-control nav-item" type="button"><span>○</span><small>Account</small></button></nav>
+    <button id="floatingAssistant" class="floating-assistant" type="button" aria-label="Apri l'assistente Retail AI"><span class="assistant-pulse"></span><span class="assistant-mark"><span class="assistant-spark">✦</span><span class="assistant-mic"></span></span><span class="assistant-label">CHIEDI ALL'AI</span></button>
+  </div>
+  <div id="shellToast" class="shell-toast" role="status" aria-live="polite">Elemento visivo della demo</div>
+  <div id="sheetBackdrop" class="sheet-backdrop" hidden></div>
+  <section id="assistantSheet" class="assistant-sheet" role="dialog" aria-modal="true" aria-labelledby="assistantTitle" hidden>
+    <div class="sheet-handle"></div>
+    <header class="sheet-header"><div class="assistant-avatar">✦</div><div><p class="eyebrow" data-copy="assistantLabel">Guida ai prodotti</p><h2 id="assistantTitle">Retail AI</h2></div><div class="language-picker" role="group" aria-label="Lingua"><button type="button" data-language="en">EN</button><button type="button" data-language="it" class="active">IT</button><button type="button" data-language="fa">FA</button></div><button id="closeAssistant" class="close-button" type="button" aria-label="Chiudi">×</button></header>
+    <div id="conversation" class="conversation" aria-live="polite" aria-busy="false"></div>
+    <div id="starterPrompts" class="starter-prompts"><button type="button" data-prompt="Ho i capelli ricci e la cute grassa. Crea una routine rinforzante completa sotto €20 per prodotto." data-copy="starterHair">Crea la mia routine capelli</button><button type="button" data-prompt="Consigliami tre prodotti make-up sotto €20 per un look naturale quotidiano." data-copy="starterMakeup">Trova make-up sotto €20</button><button type="button" data-prompt="Trova un profumo fresco sotto €35 per tutti i giorni." data-copy="starterPerfume">Scegli un profumo quotidiano</button></div>
+    <div id="voiceStatus" class="voice-status" hidden><span class="voice-bars"><i></i><i></i><i></i><i></i></span><span data-copy="listening">Ti ascolto… parla ora</span></div>
+    <form id="chatForm" class="composer"><label class="sr-only" for="chatInput" data-copy="messageLabel">Scrivi a Retail AI</label><textarea id="chatInput" rows="1" maxlength="800" data-placeholder="placeholder" placeholder="Cosa stai cercando?" spellcheck="false" data-gramm="false" data-gramm_editor="false"></textarea><button id="micButton" class="mic-button" type="button" aria-label="Avvia input vocale"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="12" rx="4"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"></path></svg></button><button id="sendButton" class="send-button" type="submit" aria-label="Invia">➜</button></form>
+    <p class="sheet-note" data-copy="disclaimer">Solo demo. Verifica prezzo e disponibilità nella pagina del prodotto.</p>
+  </section>
+  <template id="messageTemplate"><article class="message"><div class="message-bubble"></div></article></template><script src="/app.js?v=20260823-5" defer></script>
+</body>
+</html>

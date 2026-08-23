@@ -1,0 +1,63 @@
+export const PUBLIC_BASE_URL = "https://retail-ai-catalogue-mcp.onrender.com";
+export const PILOT_URL = "https://retail-ai-pilot.he-js-44121.chatgpt.site";
+
+export const APP_METADATA = Object.freeze({
+  name: "Retail AI",
+  version: "3.0.2",
+  subtitle: "Find the right product",
+  description: "Verified product discovery and recommendations across ten retail departments, in English, Italian and Farsi.",
+  languages: ["en", "it", "fa"],
+  category: "shopping",
+  website_url: PUBLIC_BASE_URL,
+  pilot_url: PILOT_URL,
+  mcp_url: `${PUBLIC_BASE_URL}/mcp`,
+  privacy_url: `${PUBLIC_BASE_URL}/privacy`,
+  terms_url: `${PUBLIC_BASE_URL}/terms`,
+  support_url: `${PUBLIC_BASE_URL}/support`,
+  logo_url: `${PUBLIC_BASE_URL}/logo.svg`,
+});
+
+export const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Retail AI</title><desc id="desc">A product bag with an AI sparkle</desc>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#15324c"/><stop offset="1" stop-color="#1f7f83"/></linearGradient></defs>
+  <rect width="512" height="512" rx="112" fill="url(#g)"/>
+  <path d="M146 202h220l-18 194H164l-18-194Z" fill="#f7fbf8"/>
+  <path d="M202 218v-36c0-35 24-64 54-64s54 29 54 64v36" fill="none" stroke="#bfe4d7" stroke-width="26" stroke-linecap="round"/>
+  <path d="m292 248 12 34 34 12-34 12-12 34-12-34-34-12 34-12 12-34Z" fill="#ec735d"/>
+</svg>`;
+
+const styles = `
+  :root{color-scheme:light dark;--ink:#15324c;--muted:#617687;--paper:#f5f8f6;--card:#fff;--line:#d7e4e5;--teal:#1f7f83;--mint:#bfe4d7;--coral:#ec735d;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+  *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}a{color:var(--teal)}.wrap{width:min(960px,calc(100% - 32px));margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:900;text-decoration:none}.brand img{width:38px;height:38px;border-radius:11px}.links{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}.hero{margin:18px 0 22px;padding:clamp(28px,6vw,64px);border-radius:28px;background:linear-gradient(135deg,#15324c,#1f6c73);color:#fff;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;right:-80px;bottom:-115px;width:300px;height:300px;border:35px solid rgba(191,228,215,.16);border-radius:50%}.eyebrow{color:#bfe4d7;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px}h1{position:relative;z-index:1;margin:.25em 0;font-family:Georgia,serif;font-size:clamp(40px,8vw,76px);line-height:.98;font-weight:500}.lead{position:relative;z-index:1;max-width:640px;font-size:18px;line-height:1.6;color:#e6f2ef}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:22px 0}.card,.language{padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--card)}.card h2,.language h2{margin-top:0;font-family:Georgia,serif;font-weight:500}.badge{display:inline-block;padding:6px 9px;border-radius:999px;background:#e8f4f0;color:#17656b;font-size:12px;font-weight:800}.languages{display:grid;gap:14px}.language p,.card p,.language li{color:var(--muted);line-height:1.65}.language[dir=rtl]{text-align:right}.cta{display:inline-flex;margin-top:8px;padding:11px 14px;border-radius:11px;background:var(--coral);color:white;text-decoration:none;font-weight:800}.foot{padding:28px 0 40px;color:var(--muted);font-size:12px}.legal{padding:20px 0 50px}.legal h1{font-size:clamp(34px,6vw,56px)}.legal h2{margin-top:32px}.legal p,.legal li{line-height:1.7;color:var(--muted)}code{padding:2px 5px;border-radius:5px;background:#e8efed}@media(prefers-color-scheme:dark){:root{--ink:#e7f1ef;--muted:#a8bbc4;--paper:#101a20;--card:#17252c;--line:#31434b}a{color:#7fd1ca}.badge{background:#193638;color:#8fdbd2}code{background:#26353c}}
+`;
+
+function layout(title, content) {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · Retail AI</title><meta name="description" content="Verified multilingual retail product discovery and recommendations."><link rel="icon" href="/logo.svg"><style>${styles}</style></head><body><div class="wrap"><nav class="nav"><a class="brand" href="/"><img src="/logo.svg" alt=""><span>Retail AI</span></a><div class="links"><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></nav>${content}<footer class="foot">Retail AI · English · Italiano · فارسی · Catalogue information and prices may change.</footer></div></body></html>`;
+}
+
+export const LANDING_HTML = layout("Product discovery", `
+  <header class="hero"><p class="eyebrow">Verified product guidance</p><h1>Find the right product.</h1><p class="lead">Retail AI searches a source-backed catalogue, respects your budget and strict preferences, and explains every recommendation in English, Italian or Farsi.</p><a class="cta" href="${PILOT_URL}">Open the haircare pilot</a></header>
+  <section class="grid"><article class="card"><span class="badge">16,832 products</span><h2>Real catalogue</h2><p>Product names, prices, sizes, images and source links come from a dated public catalogue snapshot. Missing claims remain blank.</p></article><article class="card"><span class="badge">10 departments</span><h2>One recommendation engine</h2><p>Haircare, beauty, fragrance, personal care, cleaning, home, wellness, pet care and more—ready for chat and future voice experiences.</p></article><article class="card"><span class="badge">3 languages</span><h2>Built for Italy's visitors</h2><p>Ask naturally in English, Italian or Farsi. Product source text is clearly separated from the assistant's explanation.</p></article></section>
+  <section class="languages"><article class="language"><h2>English</h2><p>Retail AI helps you compare and choose products. It does not purchase products and does not provide medical diagnosis. Always confirm the current price and availability on the linked product page.</p></article><article class="language"><h2>Italiano</h2><p>Retail AI aiuta a confrontare e scegliere i prodotti. Non effettua acquisti e non fornisce diagnosi mediche. Verifica sempre prezzo e disponibilità attuali nella pagina prodotto collegata.</p></article><article class="language" dir="rtl" lang="fa"><h2>فارسی</h2><p>Retail AI به شما در مقایسه و انتخاب محصولات کمک می‌کند. این سرویس خرید انجام نمی‌دهد و تشخیص پزشکی ارائه نمی‌کند. همیشه قیمت و موجودی فعلی را در صفحه محصول بررسی کنید.</p></article></section>
+`);
+
+export const PRIVACY_HTML = layout("Privacy", `
+  <main class="legal"><span class="badge">Effective 16 August 2026</span><h1>Privacy notice</h1>
+  <section><h2>English</h2><p>Retail AI does not require an account, name, email address or contact details to search the catalogue or request recommendations. The app processes the product needs, preferences, budget and language you provide only to return results. The recommendation service does not store those requests in its own database and does not sell personal data or use it for advertising.</p><p>Our hosting provider may process limited technical logs, such as request time, service errors and network information, for security and reliability. ChatGPT processes your conversation under OpenAI's own privacy terms. Product links open a third-party retailer, whose privacy policy then applies. Do not enter sensitive medical or personal information.</p></section>
+  <section><h2>Italiano</h2><p>Retail AI non richiede account, nome, indirizzo email o dati di contatto per cercare nel catalogo o ricevere consigli. L'app elabora esigenze, preferenze, budget e lingua solo per restituire i risultati. Il servizio di raccomandazione non salva queste richieste in un proprio database, non vende dati personali e non li usa per pubblicità.</p><p>Il fornitore di hosting può trattare log tecnici limitati per sicurezza e affidabilità. ChatGPT tratta la conversazione secondo le condizioni privacy di OpenAI. Quando apri il link di un prodotto si applica la privacy del rivenditore esterno. Non inserire dati medici o personali sensibili.</p></section>
+  <section dir="rtl" lang="fa"><h2>فارسی</h2><p>Retail AI برای جست‌وجو یا دریافت پیشنهاد، حساب کاربری، نام، ایمیل یا اطلاعات تماس درخواست نمی‌کند. نیازها، ترجیحات، بودجه و زبان شما فقط برای ارائه نتیجه پردازش می‌شوند. سرویس پیشنهاددهی این درخواست‌ها را در پایگاه داده خود ذخیره نمی‌کند، اطلاعات شخصی را نمی‌فروشد و برای تبلیغات استفاده نمی‌کند.</p><p>ارائه‌دهنده میزبانی ممکن است برای امنیت و پایداری، گزارش‌های فنی محدودی را پردازش کند. گفت‌وگوی ChatGPT طبق سیاست حریم خصوصی OpenAI پردازش می‌شود. با باز کردن لینک محصول، سیاست فروشگاه خارجی اعمال می‌شود. اطلاعات پزشکی یا شخصی حساس وارد نکنید.</p></section>
+  </main>`);
+
+export const TERMS_HTML = layout("Terms", `
+  <main class="legal"><span class="badge">Effective 16 August 2026</span><h1>Terms of use</h1>
+  <section><h2>English</h2><p>Retail AI is an independent product-discovery prototype. It is not the retailer, does not represent or receive endorsement from the retailer, does not sell products and cannot guarantee stock, price or promotion accuracy. Product information comes from a dated public catalogue snapshot and may change.</p><p>Recommendations are informational and are based only on verifiable catalogue evidence and the preferences supplied. They are not medical, dermatological or veterinary advice. For symptoms, allergies, pregnancy-related questions or adverse reactions, consult a qualified professional and read the current product label. Purchases and returns take place only on the third-party retailer's website under its terms.</p></section>
+  <section><h2>Italiano</h2><p>Retail AI è un prototipo indipendente per la scoperta di prodotti. Non è il rivenditore, non lo rappresenta, non vende prodotti e non garantisce disponibilità, prezzo o promozioni. Le informazioni provengono da un'istantanea datata di un catalogo pubblico e possono cambiare.</p><p>I consigli sono informativi e si basano solo su dati verificabili e sulle preferenze indicate. Non sono consigli medici, dermatologici o veterinari. Per sintomi, allergie, gravidanza o reazioni avverse, consulta un professionista e leggi l'etichetta aggiornata. Acquisti e resi avvengono sul sito del rivenditore esterno secondo le sue condizioni.</p></section>
+  <section dir="rtl" lang="fa"><h2>فارسی</h2><p>Retail AI یک نمونه مستقل برای پیدا کردن محصول است. این سرویس فروشگاه نیست، نماینده یا مورد تأیید آن نیست، محصول نمی‌فروشد و موجودی، قیمت یا تخفیف را تضمین نمی‌کند. اطلاعات از یک نسخه تاریخ‌دار از کاتالوگ عمومی می‌آید و ممکن است تغییر کند.</p><p>پیشنهادها فقط اطلاعاتی هستند و بر اساس شواهد قابل تأیید و ترجیحات شما ساخته می‌شوند. این موارد توصیه پزشکی، پوستی یا دامپزشکی نیستند. برای علائم، حساسیت، بارداری یا واکنش نامطلوب با متخصص مشورت کنید و برچسب فعلی محصول را بخوانید. خرید و مرجوعی فقط در وب‌سایت فروشگاه خارجی و طبق شرایط آن انجام می‌شود.</p></section>
+  </main>`);
+
+export const SUPPORT_HTML = layout("Support", `
+  <main class="legal"><span class="badge">Retail AI 3.0</span><h1>Support</h1>
+  <section><h2>English</h2><p>If the app does not appear in a chat, confirm that the Retail AI MCP connection is enabled and start a new chat. If a result looks wrong, open the source product link and include the product name, your selected filters, the language used and what you expected when reporting the issue. Never include passwords or sensitive medical information.</p><p>Service check: <a href="/health">live health status</a>. Haircare interface and feedback: <a href="${PILOT_URL}">public pilot</a>.</p></section>
+  <section><h2>Italiano</h2><p>Se l'app non appare nella chat, verifica che la connessione MCP Retail AI sia attiva e apri una nuova chat. Per segnalare un risultato errato, controlla il link della fonte e indica nome del prodotto, filtri scelti, lingua e risultato atteso. Non includere password o dati medici sensibili.</p><p>Controllo servizio: <a href="/health">stato online</a>. Interfaccia capelli e feedback: <a href="${PILOT_URL}">prototipo pubblico</a>.</p></section>
+  <section dir="rtl" lang="fa"><h2>فارسی</h2><p>اگر برنامه در گفت‌وگو نمایش داده نمی‌شود، فعال بودن اتصال MCP مربوط به Retail AI را بررسی کنید و یک گفت‌وگوی جدید بسازید. برای گزارش نتیجه نادرست، لینک منبع را بررسی کرده و نام محصول، فیلترها، زبان و نتیجه مورد انتظار را بنویسید. رمز عبور یا اطلاعات پزشکی حساس ارسال نکنید.</p><p>بررسی سرویس: <a href="/health">وضعیت آنلاین</a>. رابط مراقبت از مو و بازخورد: <a href="${PILOT_URL}">نسخه آزمایشی عمومی</a>.</p></section>
+  </main>`);

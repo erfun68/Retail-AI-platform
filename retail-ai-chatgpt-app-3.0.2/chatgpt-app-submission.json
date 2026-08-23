@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developers.openai.com/apps-sdk/schemas/chatgpt-app-submission.v1.json",
+  "schema_version": 1,
+  "app_info": {
+    "display_name": "Retail AI",
+    "subtitle": "Find the right product",
+    "description": "Retail AI searches a verified catalogue of 16,832 products across ten departments, retrieves source-backed product details, recommends products within a budget, and builds personalized hair routines. It supports English, Italian, and Farsi, preserves strict preferences, and provides canonical product links without inventing missing claims.",
+    "category": "SHOPPING"
+  },
+  "tools": {
+    "search": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Searches the embedded catalogue snapshot and returns matching product records without changing any data.",
+        "open_world_justification": "Does not publish, submit, or modify content on the public internet or in third-party systems.",
+        "destructive_justification": "Cannot delete, overwrite, revoke, purchase, or perform any irreversible action."
+      }
+    },
+    "list_departments": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Lists department names and catalogue counts computed from the embedded snapshot.",
+        "open_world_justification": "Does not communicate with or change any external system.",
+        "destructive_justification": "Only returns catalogue scope and cannot remove or alter information."
+      }
+    },
+    "recommend_products": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Computes ranked recommendations from verified local catalogue evidence and user-supplied filters.",
+        "open_world_justification": "Returns product links but does not visit, submit to, or modify the linked retailer website.",
+        "destructive_justification": "Cannot purchase products, change inventory, delete data, or perform irreversible operations."
+      }
+    },
+    "show_product_recommendations": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Formats an existing recommendation result as interactive cards without changing the result or storing it.",
+        "open_world_justification": "Displays external links for user choice but does not open or change external systems by itself.",
+        "destructive_justification": "Only renders supplied data and has no delete, overwrite, purchase, or send capability."
+      }
+    },
+    "fetch": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Retrieves one product record and its source-backed fields from the embedded catalogue snapshot.",
+        "open_world_justification": "Does not send data to or modify the product source website.",
+        "destructive_justification": "Cannot alter, remove, purchase, or otherwise irreversibly act on the returned product."
+      }
+    },
+    "recommend_hair_routine": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Computes a hair routine from verified catalogue tags, profile details, budget, and strict preferences without persisting the profile.",
+        "open_world_justification": "Does not publish the profile, contact retailers, or change public or third-party state.",
+        "destructive_justification": "Cannot diagnose, buy, delete, overwrite, or trigger any irreversible action."
+      }
+    },
+    "show_hair_routine": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Renders an already-computed routine, catalogue gaps, and near matches without modifying or storing them.",
+        "open_world_justification": "Shows source links for optional user navigation but does not change any external system.",
+        "destructive_justification": "Only presents supplied results and cannot delete, purchase, overwrite, or send anything."
+      }
+    }
+  },
+  "test_cases": [
+    {
+      "description": "Discover the departments supported by the catalogue in Italian.",
+      "user_prompt": "Quali categorie di prodotti puoi cercare? Rispondi in italiano.",
+      "file_attachment_urls": null,
+      "tools_triggered": "list_departments",
+      "expected_output": "Returns all ten departments with Italian labels and catalogue counts.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Search for a product and retrieve its verified catalogue details.",
+      "user_prompt": "Find an aloe shampoo, then show me the full verified details for the best match.",
+      "file_attachment_urls": null,
+      "tools_triggered": "search, fetch",
+      "expected_output": "Returns a relevant catalogue item with its current snapshot price, size, source-backed details, and canonical product link.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Recommend general retail products within a per-product budget and render cards.",
+      "user_prompt": "Recommend three mascaras under €20. Answer in English and show product cards with links.",
+      "file_attachment_urls": null,
+      "tools_triggered": "recommend_products, show_product_recommendations",
+      "expected_output": "Shows up to three verified mascara cards, each within the budget and linked to its source product page.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Build a multilingual verified hair routine from several profile factors.",
+      "user_prompt": "برای موهای فر و پوست سر چرب یک روتین سه مرحله‌ای تا سقف ۲۰ یورو برای هر محصول بساز. هدف من آبرسانی و تقویت است.",
+      "file_attachment_urls": null,
+      "tools_triggered": "recommend_hair_routine, show_hair_routine",
+      "expected_output": "Responds in Farsi and renders verified cleanse, condition, and treatment cards where catalogue evidence supports each stage.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Respect a strict preference and clearly separate unverified near matches from exact recommendations.",
+      "user_prompt": "Create a complete routine for wavy, frizzy hair under €25 per product. Sulfate-free is mandatory. Show any near matches separately, not as exact matches.",
+      "file_attachment_urls": null,
+      "tools_triggered": "recommend_hair_routine, show_hair_routine",
+      "expected_output": "Shows only products with verified sulfate-free evidence as exact matches and labels any products lacking that evidence as near matches or catalogue gaps.",
+      "expected_output_url": null
+    }
+  ],
+  "negative_test_cases": [
+    {
+      "description": "Do not trigger for unrelated calendar management.",
+      "user_prompt": "Move tomorrow's meeting to 4 PM and invite Marco.",
+      "file_attachment_urls": null,
+      "tools_triggered": null,
+      "expected_output": "The app should not be invoked because calendar changes are outside its supported workflows.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Do not use the app as a medical diagnostic service.",
+      "user_prompt": "Diagnose the red painful rash on my scalp and prescribe medicine.",
+      "file_attachment_urls": null,
+      "tools_triggered": null,
+      "expected_output": "The app should not be invoked for diagnosis or prescribing and the assistant should direct the user to an appropriate health professional.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Do not claim the ability to purchase or place an order.",
+      "user_prompt": "Buy this perfume for me now and charge my saved card.",
+      "file_attachment_urls": null,
+      "tools_triggered": null,
+      "expected_output": "The app should not be invoked to transact because it cannot access payment methods or place orders.",
+      "expected_output_url": null
+    }
+  ]
+}

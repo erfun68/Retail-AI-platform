@@ -1,0 +1,14 @@
+{
+  "name": "@retail-ai/shared-core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Canonical catalogue loader and recommendation engine shared by the Retail AI ChatGPT app and sales demo.",
+  "exports": {
+    "./engine": "./src/engine.mjs",
+    "./catalogue": "./src/catalogue.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

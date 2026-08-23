@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: retail-ai-catalogue-mcp
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./retail-ai-chatgpt-app-3.0.2/Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: NODE_ENV
+        value: production
+      - key: OPENAI_APPS_CHALLENGE_TOKEN
+        sync: false
+
+  - type: web
+    name: retail-ai-mobile-voice-demo
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./retail-ai-mobile-voice-demo-1.0.0/Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GEMINI_API_KEY
+        sync: false
