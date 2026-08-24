@@ -127,7 +127,13 @@ function semanticQuery(query, department) {
   const expansions = [];
   let balancedMakeup = false;
   if (includesAny(["curly", "curls", "ricci", "موی فر", "موهای فر", "مجعد"])) required.push("curly");
-  if (includesAny(["mousse", "hair foam", "schiuma", "موس مو"])) required.push("hair_mousse");
+  if (includesAny(["oily scalp", "oily roots", "greasy scalp", "greasy roots", "cute grassa", "radici grasse", "پوست سر چرب"])) {
+    required.push("oily"); preferred.push("sebum_balance", "shampoo");
+  }
+  if (includesAny(["dandruff", "dandruf", "dandruff prone", "flaky scalp", "forfora", "cute con forfora", "شوره", "پوست سر شوره دار", "پوست سر شوره‌دار"])) {
+    required.push("dandruff_prone"); preferred.push("anti_dandruff", "shampoo");
+  }
+  if (includesAny(["mousse", "hair foam", "schiuma", "موس مو", "موس برای مو", "موس برای موی", "موس موی", "موس"])) required.push("hair_mousse");
   if (includesAny(["wind", "windy", "hold", "keep the style", "vento", "tenuta", "باد", "حفظ حالت"])) preferred.push("style", "anti_frizz", "curl_definition");
   if (department === "makeup" && includesAny(["natural", "everyday", "naturale", "quotidiano", "طبیعی", "روزانه"])) {
     preferred.push("natural", "nude", "daily"); balancedMakeup = true;

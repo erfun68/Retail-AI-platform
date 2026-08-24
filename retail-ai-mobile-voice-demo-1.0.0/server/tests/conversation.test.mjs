@@ -192,3 +192,63 @@ test('generic Farsi fragrance results identify each product recipient', async ()
   assert.ok(response.data.recommendations.every((item) => item.match_reasons.some((reason) => ['women', 'men', 'unisex'].includes(reason))));
   assert.ok(response.data.recommendations.every((item) => !item.verified_taxonomy_codes.includes('gourmand')));
 });
+
+test('oily scalp search returns only oily-scalp matches rather than a generic curly routine', async () => {
+  const response = await buildChatResponse({ message: 'Suggest something for oily scalp', language: 'en', history: [] });
+  assert.equal(response.type, 'product_results');
+  assert.equal(response.data.recommendations.length, 3);
+  assert.ok(response.data.recommendations.every((item) => item.verified_taxonomy_codes.includes('oily')));
+  assert.ok(response.data.recommendations.every((item) => ['shampoo', 'professional_shampoo', 'hair_treatment'].some((code) => item.verified_taxonomy_codes.includes(code))));
+});
+
+test('a dandruff typo starts a new condition search and replaces prior oily context', async () => {
+  const response = await buildChatResponse({
+    message: 'reccomend something for dandruf', language: 'en',
+    history: [
+      { role: 'user', content: 'Suggest something for oily scalp' },
+      { role: 'assistant', content: 'I found three products.' },
+    ],
+  });
+  assert.equal(response.type, 'product_results');
+  assert.equal(response.data.recommendations.length, 3);
+  assert.ok(response.data.recommendations.every((item) => item.verified_taxonomy_codes.includes('dandruff_prone')));
+  assert.ok(response.data.recommendations.every((item) => item.verified_taxonomy_codes.includes('anti_dandruff')));
+  assert.ok(!response.data.filters.required_taxonomy_codes.includes('oily'));
+});
+
+test('a new standalone request never inherits an unrelated earlier search', async () => {
+  const response = await buildChatResponse({
+    message: 'Find mascara under €12', language: 'en',
+    history: [
+      { role: 'user', content: 'Find shampoo for curly oily hair' },
+      { role: 'assistant', content: 'I found three hair products. What matters most?' },
+    ],
+  });
+  assert.equal(response.data.department.code, 'makeup');
+  assert.ok(response.data.recommendations.every((item) => item.verified_taxonomy_codes.includes('mascara')));
+  assert.ok(response.data.recommendations.every((item) => item.price.amount <= 12));
+  assert.ok(!response.data.filters.required_taxonomy_codes.some((code) => ['curly', 'oily'].includes(code)));
+});
+
+test('only the immediately previous user request is reused for a genuine refinement', async () => {
+  const response = await buildChatResponse({
+    message: 'Fresh', language: 'en',
+    history: [
+      { role: 'user', content: 'Find shampoo for curly hair' },
+      { role: 'assistant', content: 'I found hair products.' },
+      { role: 'user', content: 'Recommend a perfume under €25' },
+      { role: 'assistant', content: 'Which scent family do you prefer: fresh, floral, woody, or sweet?' },
+    ],
+  });
+  assert.equal(response.data.department.code, 'fragrance');
+  assert.ok(response.data.recommendations.every((item) => item.verified_taxonomy_codes.includes('fresh')));
+  assert.ok(response.data.recommendations.every((item) => item.price.amount <= 25));
+  assert.ok(!response.data.filters.required_taxonomy_codes.includes('curly'));
+});
+
+test('hair needs do not become a routine unless the user explicitly requests one', async () => {
+  const response = await buildChatResponse({ message: 'I have dry damaged hair', language: 'en', history: [] });
+  assert.equal(response.type, 'product_results');
+  assert.ok(response.data.recommendations.every((item) => item.verified_taxonomy_codes.includes('dry')));
+  assert.ok(response.data.recommendations.every((item) => item.verified_taxonomy_codes.includes('damaged')));
+});

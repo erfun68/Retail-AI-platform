@@ -3,6 +3,13 @@ import assert from "node:assert/strict";
 
 import { parseIntentLocally } from "../src/intent.mjs";
 
+test('common dandruff misspelling is recognized as a haircare scalp concern', () => {
+  const intent = parseIntentLocally('recommend something for dandruf', 'en');
+  assert.equal(intent.department, 'haircare');
+  assert.deepEqual(intent.hair_profile.scalp_types, ['dandruff_prone']);
+  assert.ok(intent.hair_profile.goals.includes('anti_dandruff'));
+});
+
 test("parses an English hair routine request", () => {
   const intent = parseIntentLocally(
     "I have curly hair and an oily scalp. Build a strengthening routine under €20."
@@ -30,4 +37,3 @@ test("detects Italian and Farsi", () => {
   assert.equal(parseIntentLocally("Consigliami tre prodotti trucco sotto €20").language, "it");
   assert.equal(parseIntentLocally("سه محصول آرایشی زیر ۲۰ یورو پیشنهاد بده").language, "fa");
 });
-

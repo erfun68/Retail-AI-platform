@@ -111,7 +111,31 @@ function cleanSize(value = '') {
 }
 
 function matchLabel(value = '') {
-  const extraLabels = { hair_styling_product: { en: 'styling product', it: 'prodotto styling', fa: 'محصول حالت‌دهنده' }, unisex: { en: 'unisex', it: 'unisex', fa: 'بدون جنسیت' } };
+  const extraLabels = {
+    hair_styling_product: { en: 'styling product', it: 'prodotto styling', fa: 'محصول حالت‌دهنده' },
+    unisex: { en: 'unisex', it: 'unisex', fa: 'بدون جنسیت' },
+    dandruff_prone: { en: 'dandruff-prone scalp', it: 'cute con forfora', fa: 'پوست سر مستعد شوره' },
+    anti_dandruff: { en: 'dandruff control', it: 'controllo della forfora', fa: 'کنترل شوره' },
+    sebum_balance: { en: 'oil balance', it: 'equilibrio del sebo', fa: 'تعادل چربی' },
+    shampoo: { en: 'shampoo', it: 'shampoo', fa: 'شامپو' },
+    conditioner: { en: 'conditioner', it: 'balsamo', fa: 'نرم‌کننده مو' },
+    hair_mask: { en: 'hair mask', it: 'maschera per capelli', fa: 'ماسک مو' },
+    mascara: { en: 'mascara', it: 'mascara', fa: 'ریمل' },
+    lipstick: { en: 'lipstick', it: 'rossetto', fa: 'رژ لب' },
+    foundation: { en: 'foundation', it: 'fondotinta', fa: 'کرم‌پودر' },
+    toothpaste: { en: 'toothpaste', it: 'dentifricio', fa: 'خمیردندان' },
+    deodorant: { en: 'deodorant', it: 'deodorante', fa: 'دئودورانت' },
+    shower_cleanser: { en: 'shower cleanser', it: 'detergente doccia', fa: 'شوینده بدن' },
+    laundry_detergent: { en: 'laundry detergent', it: 'detersivo per bucato', fa: 'شوینده لباسشویی' },
+    fabric_softener: { en: 'fabric softener', it: 'ammorbidente', fa: 'نرم‌کننده لباس' },
+    floor_cleaner: { en: 'floor cleaner', it: 'detergente per pavimenti', fa: 'شوینده کف' },
+    dishwasher_detergent: { en: 'dishwasher detergent', it: 'detersivo lavastoviglie', fa: 'شوینده ظرفشویی' },
+    sunscreen: { en: 'sun protection', it: 'protezione solare', fa: 'محافظت در برابر آفتاب' },
+    wet_food: { en: 'wet food', it: 'cibo umido', fa: 'غذای تر' },
+    dry_food: { en: 'dry food', it: 'cibo secco', fa: 'غذای خشک' },
+    dog: { en: 'for dogs', it: 'per cani', fa: 'مخصوص سگ' },
+    cat: { en: 'for cats', it: 'per gatti', fa: 'مخصوص گربه' },
+  };
   const labels = { curly: { en: 'made for curly hair', it: 'specifico per capelli ricci', fa: 'مناسب موی فر' }, anti_frizz: { en: 'helps control frizz', it: 'aiuta a controllare il crespo', fa: 'کمک به کنترل وز' }, style: { en: 'supports styling', it: 'aiuta a mantenere lo styling', fa: 'کمک به حفظ حالت مو' }, hold: { en: 'helps hold the style', it: 'aiuta a mantenere la piega', fa: 'کمک به حفظ حالت مو' }, hair_mousse: { en: 'hair mousse format', it: 'formato mousse per capelli', fa: 'موس مخصوص مو' }, fragrance_product: { en: 'fragrance', it: 'profumo', fa: 'عطر' }, men: { en: 'for men', it: 'da uomo', fa: 'مخصوص آقایان' }, women: { en: 'for women', it: 'da donna', fa: 'مخصوص بانوان' }, hydrate: { en: 'adds hydration', it: 'favorisce l’idratazione', fa: 'کمک به آبرسانی' }, strengthen: { en: 'supports stronger hair', it: 'aiuta a rinforzare i capelli', fa: 'کمک به تقویت مو' }, curl_definition: { en: 'helps define curls', it: 'aiuta a definire i ricci', fa: 'کمک به تعریف فر' }, oily: { en: 'suited to an oily scalp', it: 'adatto alla cute grassa', fa: 'مناسب پوست سر چرب' }, natural: { en: 'natural-looking result', it: 'effetto naturale', fa: 'نتیجه طبیعی' }, nude: { en: 'nude everyday shade', it: 'tonalità nude quotidiana', fa: 'رنگ نود روزانه' }, daily: { en: 'suited to daily use', it: 'adatto all’uso quotidiano', fa: 'مناسب استفاده روزانه' }, fresh: { en: 'fresh', it: 'fresco', fa: 'خنک' }, floral: { en: 'floral', it: 'floreale', fa: 'گلی' }, woody: { en: 'woody', it: 'legnoso', fa: 'چوبی' }, sweet: { en: 'sweet', it: 'dolce', fa: 'شیرین' }, citrus: { en: 'citrus', it: 'agrumato', fa: 'مرکباتی' }, spicy: { en: 'spicy', it: 'speziato', fa: 'ادویه‌ای' }, aromatic: { en: 'aromatic', it: 'aromatico', fa: 'آروماتیک' }, aquatic: { en: 'aquatic', it: 'acquatico', fa: 'آبی' }, amber_or_oriental: { en: 'amber', it: 'ambrato', fa: 'کهربایی' }, musky: { en: 'musky', it: 'muschioso', fa: 'مشکی' }, face: { en: 'face product', it: 'prodotto viso', fa: 'محصول صورت' }, eyes: { en: 'eye product', it: 'prodotto occhi', fa: 'محصول چشم' }, lips: { en: 'lip product', it: 'prodotto labbra', fa: 'محصول لب' } };
   return extraLabels[value]?.[state.language] || labels[value]?.[state.language] || String(value).replaceAll('_', ' ');
 }
@@ -131,7 +155,7 @@ function addFollowUp(followUp) {
 function formatPrice(price) {
   const amount = Number(price?.amount);
   if (!Number.isFinite(amount)) return '';
-  return new Intl.NumberFormat(state.language === 'it' ? 'it-IT' : 'en-IE', { style: 'currency', currency: price.currency || 'EUR' }).format(amount);
+  return new Intl.NumberFormat(state.language === 'it' ? 'it-IT' : state.language === 'fa' ? 'fa-IR' : 'en-IE', { style: 'currency', currency: price.currency || 'EUR' }).format(amount);
 }
 
 function formatBudget(amount) {

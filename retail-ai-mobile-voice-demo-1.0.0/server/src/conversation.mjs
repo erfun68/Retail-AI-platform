@@ -38,8 +38,8 @@ const copy = {
   fa: {
     hello: 'سلام! بگویید چه محصولی می‌خواهید، بودجه شما چقدر است و چه ترجیحاتی دارید. می‌توانید بنویسید یا روی میکروفن بزنید.',
     help: 'نوع محصول، حداکثر بودجه و ویژگی‌های مهم را بگویید. برای مراقبت مو می‌توانید نوع مو و پوست سر را هم توضیح دهید.',
-    routine: (n) => `${n} محصول تأییدشده از فهرست برای روتین شما پیدا کردم.`,
-    products: (n) => `${n} محصول مرتبط در فهرست پیدا کردم.`,
+    routine: (n) => `${new Intl.NumberFormat('fa-IR').format(n)} محصول تأییدشده از فهرست برای روتین شما پیدا کردم.`,
+    products: (n) => `${new Intl.NumberFormat('fa-IR').format(n)} محصول مرتبط در فهرست پیدا کردم.`,
     empty: 'هنوز تطبیق مطمئنی پیدا نکردم.',
     chooseCategory: 'دنبال چه نوع محصولی هستید؟',
     refineMakeup: 'کدام بخش مهم‌تر است: صورت، چشم یا لب؟',
@@ -69,7 +69,20 @@ function intentNeeds(intent) {
 
 function recentUserContext(history = []) {
   if (!Array.isArray(history)) return '';
-  return history.filter((item) => item?.role === 'user' && typeof item.content === 'string').slice(-4).map((item) => item.content.trim()).filter(Boolean).join('. ');
+  return history.filter((item) => item?.role === 'user' && typeof item.content === 'string').map((item) => item.content.trim()).filter(Boolean).at(-1) || '';
+}
+
+function recentAssistantContext(history = []) {
+  if (!Array.isArray(history)) return '';
+  return history.filter((item) => item?.role === 'assistant' && typeof item.content === 'string').map((item) => item.content.trim()).filter(Boolean).at(-1) || '';
+}
+
+function refinementUserContext(history = []) {
+  if (!Array.isArray(history)) return '';
+  const users = history.filter((item) => item?.role === 'user' && typeof item.content === 'string').map((item) => item.content.trim()).filter(Boolean);
+  const latest = users.at(-1) || '';
+  if ((isCorrectionContinuation(latest) || isIncompleteCorrection(latest)) && users.length > 1) return `${users.at(-2)}. ${latest}`;
+  return latest;
 }
 
 function isIncompleteCorrection(message) {
@@ -77,6 +90,10 @@ function isIncompleteCorrection(message) {
   return /(?:what i meant (?:was|is)|i meant|actually|rather|instead)[\s,.!?]*$/iu.test(text)
     || /(?:quello che intendevo (?:era|è)|intendevo|in realtà)[\s,.!?]*$/iu.test(text)
     || /(?:منظورم (?:این بود|این است)|در واقع)[\s،,.!?؟]*$/u.test(text);
+}
+
+function isCorrectionContinuation(message) {
+  return /(?:what i meant|i meant|actually|rather|instead|quello che intendevo|intendevo|in realtà|منظورم|در واقع)/iu.test(String(message || ''));
 }
 
 function hasExplicitBudget(message) {
@@ -90,7 +107,7 @@ function refinementFor(intent, message, words, history = []) {
   if (intent.department === 'haircare') {
     const asksForStyling = /(?:style|styling|hold|piega|tenuta|حالت|مدل)/iu.test(message);
     const stylingFocused = (profile.goals || []).some((goal) => ['anti_frizz', 'curl_definition'].includes(goal)) && /(wind|style|hold|vento|tenuta|باد|حالت)/iu.test(message);
-    const explicitProductType = /(mousse|hair foam|schiuma|gel|spray|shampoo|balsamo|conditioner|maschera|mask|موس مو|شامپو)/iu.test(message);
+    const explicitProductType = /(mousse|hair foam|schiuma|gel|spray|shampoo|balsamo|conditioner|maschera|mask|موس(?: مو)?|شامپو)/iu.test(message);
     if (asksForStyling && !(profile.goals || []).length) {
       return { id: 'styling_goal', question: words.refineStyling, options: intent.language === 'it' ? ['Definizione', 'Controllo crespo', 'Tenuta leggera', 'Tenuta forte'] : intent.language === 'fa' ? ['تعریف فر', 'کنترل وز', 'نگهداری سبک', 'نگهداری قوی'] : ['Curl definition', 'Frizz control', 'Light hold', 'Strong hold'] };
     }
@@ -122,14 +139,32 @@ function emptyFollowUp(intent, words) {
 function requiredRelevanceCodes(intent) {
   const profile = intent?.hair_profile || {};
   if (intent.department !== 'haircare') return profile.preferences || [];
-  return [...(profile.hair_types || []), ...(profile.goals || []), ...(profile.preferences || [])];
+  return [...(profile.hair_types || []), ...(profile.scalp_types || []), ...(profile.goals || []), ...(profile.preferences || [])];
+}
+
+function answersLastRefinement(message, assistantMessage) {
+  const answer = String(message || '').trim();
+  const prompt = String(assistantMessage || '');
+  if (!answer || !prompt || answer.split(/\s+/u).length > 3) return false;
+  if (/(?:find|recommend|show|need|looking|trova|consiglia|mostra|cerco|bisogno|پیدا|پیشنهاد|نشان|می.?خواهم|نیاز)/iu.test(answer)) return false;
+  const rules = [
+    [/(?:maximum price|max price|budget|prezzo massimo|حداکثر قیمت)/iu, /(?:€|euro|\d|یورو)/iu],
+    [/(?:fragrance for|profumo:|عطر برای)/iu, /(?:women|woman|men|man|unisex|donna|uomo|زنانه|مردانه|بدون جنسیت)/iu],
+    [/(?:scent family|famiglia|رایحه)/iu, /(?:fresh|floral|woody|sweet|fresc|floreal|legnos|dolce|خنک|گلی|چوبی|شیرین)/iu],
+    [/(?:what matters most|cosa conta|کدام مهم)/iu, /(?:curl|frizz|hydration|strength|hold|definiz|crespo|idrata|forza|tenuta|فر|وز|آبرسان|تقویت|نگهداری)/iu],
+    [/(?:scalp|cute|پوست سر)/iu, /(?:normal|oily|sensitive|dandruff|normale|grassa|sensibile|forfora|معمولی|چرب|حساس|شوره)/iu],
+    [/(?:area should|quale area|کدام بخش)/iu, /(?:face|eyes?|lips?|viso|occhi|labbra|صورت|چشم|لب)/iu],
+  ];
+  return rules.some(([question, option]) => question.test(prompt) && option.test(answer));
 }
 
 export async function buildChatResponse({ message, language, history = [] }) {
   const cleaned = String(message || '').trim().slice(0, 1_200);
-  const previous = recentUserContext(history);
+  const recentUser = recentUserContext(history);
+  const previousAssistant = recentAssistantContext(history);
   const currentIntent = parseIntentLocally(cleaned, language);
-  const shouldRefinePrevious = previous && (cleaned.split(/\s+/).length <= 8 || currentIntent.department === 'recommended_for_you');
+  const shouldRefinePrevious = Boolean(recentUser) && (isCorrectionContinuation(cleaned) || answersLastRefinement(cleaned, previousAssistant));
+  const previous = shouldRefinePrevious ? refinementUserContext(history) : recentUser;
   const contextualMessage = shouldRefinePrevious ? `${previous}. ${cleaned}` : cleaned;
   const localIntent = parseIntentLocally(contextualMessage, language);
   const geminiIntent = await interpretWithGemini({ message: contextualMessage, localIntent });
@@ -138,6 +173,7 @@ export async function buildChatResponse({ message, language, history = [] }) {
   const interpretedProfile = interpreted.hair_profile || {};
   let intent = {
     ...interpreted,
+    type: localIntent.type,
     department: localIntent.department !== 'recommended_for_you' ? localIntent.department : interpreted.department,
     query: contextualMessage,
     max_price: hasExplicitBudget(contextualMessage) ? localIntent.max_price : interpreted.max_price,

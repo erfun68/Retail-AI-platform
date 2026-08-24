@@ -49,7 +49,7 @@ const responseSchema = {
 const systemInstruction = `You convert a shopper's message into a small product-search intent.
 Return JSON only and follow the response schema. Never invent product facts.
 Supported languages are en, it and fa. Preserve the user's language.
-Use hair_routine only when the user asks for a hair routine or clearly supplies hair/scalp needs.
+Use hair_routine only when the user explicitly asks for a routine, regimen, or complete multi-step hair care plan.
 Use product_search for all other product discovery. Use intro for a greeting or an empty request.
 Use max_price 100 and max_results 5 when the user does not specify them.
 Codes must use only these values:

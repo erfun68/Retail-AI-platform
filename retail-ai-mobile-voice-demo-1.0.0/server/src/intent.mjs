@@ -23,12 +23,12 @@ const ALLOWED = Object.freeze({
 });
 
 const DEPARTMENT_TERMS = [
-  ["haircare", ["hair", "capelli", "shampoo", "conditioner", "balsamo", "مو", "شامپو"]],
+  ["haircare", ["hair", "scalp", "dandruff", "dandruf", "capelli", "cute", "forfora", "shampoo", "conditioner", "balsamo", "مو", "پوست سر", "شوره", "شامپو"]],
   ["makeup", ["makeup", "make-up", "trucco", "mascara", "lipstick", "rossetto", "foundation", "fondotinta", "آرایش", "ریمل", "رژ", "کرمپودر", "کرم‌پودر"]],
   ["skincare_bodycare", ["skincare", "skin care", "face cream", "body cream", "sunscreen", "solare", "cosmesi", "pelle", "viso", "corpo", "پوست", "صورت", "ضدآفتاب"]],
   ["fragrance", ["fragrance", "perfume", "profumo", "profumi", "عطر", "ادکلن"]],
   ["personal_care", ["personal care", "personal-care", "igiene", "cura persona", "deodorant", "toothpaste", "dentifricio", "shower gel", "gel doccia", "بهداشت", "دئودورانت", "خمیردندان", "ژل دوش"]],
-  ["cleaning", ["cleaning", "cleaner", "detergent", "pulizia", "detersivo", "detersivi", "laundry", "bucato", "ammorbidente", "pavimenti", "lavastoviglie", "تمیز", "شوینده", "لباسشویی", "ظرفشویی", "نرم‌کننده‌لباس"]],
+  ["cleaning", ["cleaning", "cleaner", "detergent", "fabric softener", "softener", "pulizia", "detersivo", "detersivi", "laundry", "bucato", "ammorbidente", "pavimenti", "lavastoviglie", "تمیز", "شوینده", "لباسشویی", "ظرفشویی", "نرم‌کننده‌لباس"]],
   ["home", ["home", "casa", "candles", "storage", "خانه"]],
   ["health_wellness", ["health", "wellness", "salute", "benessere", "سلامت", "تندرستی"]],
   ["pet_care", ["pet", "pet food", "animali", "cibo per cani", "cibo per gatti", "cani", "gatti", "dog", "dogs", "cat", "cats", "حیوان", "سگ", "گربه", "غذای تر", "غذای خشک"]]
@@ -36,7 +36,7 @@ const DEPARTMENT_TERMS = [
 
 const HAIR_TERMS = Object.freeze({
   normal: ["normal hair", "capelli normali", "موی معمولی"],
-  dry: ["dry hair", "capelli secchi", "موهای خشک", "موی خشک"],
+  dry: ["dry hair", "dry damaged hair", "dry and damaged hair", "capelli secchi", "secchi e danneggiati", "موهای خشک", "موی خشک"],
   damaged: ["damaged", "danneggiati", "آسیب دیده", "آسیب‌دیده"],
   fragile: ["fragile", "weak hair", "capelli fragili", "شکننده", "ضعیف"],
   frizzy: ["frizzy", "crespi", "وز", "وزدار"],
@@ -51,8 +51,8 @@ const HAIR_TERMS = Object.freeze({
 });
 
 const SCALP_TERMS = Object.freeze({
-  oily: ["oily scalp", "oily roots", "cute grassa", "چرب", "پوست سر چرب"],
-  dandruff_prone: ["dandruff", "forfora", "شوره"],
+  oily: ["oily scalp", "oily roots", "greasy scalp", "greasy roots", "cute grassa", "radici grasse", "چرب", "پوست سر چرب"],
+  dandruff_prone: ["dandruff", "dandruf", "dandruff prone", "flaky scalp", "forfora", "cute con forfora", "شوره", "پوست سر شوره دار", "پوست سر شوره‌دار"],
   sensitive: ["sensitive scalp", "cute sensibile", "پوست سر حساس"]
 });
 
@@ -65,7 +65,7 @@ const GOAL_TERMS = Object.freeze({
   shine: ["shine", "lucid", "درخشان"],
   detangle: ["detangle", "distric", "گره"],
   volume: ["volume", "volum", "حجم"],
-  anti_dandruff: ["anti dandruff", "antiforfora", "ضد شوره"],
+  anti_dandruff: ["anti dandruff", "dandruff", "dandruf", "flaky scalp", "antiforfora", "forfora", "ضد شوره", "شوره"],
   color_protection: ["protect color", "color protection", "protezione colore", "محافظت رنگ"],
   anti_yellow: ["anti yellow", "purple shampoo", "antigiallo", "ضد زردی"],
   curl_definition: ["define curl", "curl definition", "definizione ricci", "تعریف فر", "حالت فر"],
